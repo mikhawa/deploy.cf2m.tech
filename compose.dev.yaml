@@ -1,0 +1,18 @@
+# Surcharge pour le dev local, à combiner avec compose.yaml :
+#   docker compose -f compose.yaml -f compose.dev.yaml up -d --build
+# Fichier volontairement non nommé « compose.override.yaml », pour qu'il ne soit
+# jamais chargé automatiquement en production.
+services:
+  php:
+    environment:
+      # Relit les fichiers PHP modifiés (désactivé en prod pour les performances)
+      PHP_OPCACHE_VALIDATE_TIMESTAMPS: "1"
+    volumes:
+      # Monte le code local pour voir les modifications sans reconstruire
+      - ./public:/var/www/html/public
+
+  nginx:
+    ports:
+      - "8080:80"
+    volumes:
+      - ./public:/var/www/html/public
