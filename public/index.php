@@ -3,7 +3,7 @@
 declare(strict_types=1);
 for($i=1;$i<=100;$i++) {
     try {
-        $hasard[] = bin2hex(random_bytes(64));
+        $hasard[] = bin2hex(random_bytes(128));
     } catch (\Random\RandomException $e) {
         die($e->getMessage());
     }
