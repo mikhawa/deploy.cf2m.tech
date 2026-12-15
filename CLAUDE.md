@@ -13,18 +13,19 @@ Les consignes de l'utilisateur (langue, git, etc.) sont dans `MEMOIRE.md`, à li
 Le dépôt contient les deux Dockerfile (`docker/php/Dockerfile`, `docker/nginx/Dockerfile`), la configuration nginx (`docker/nginx/default.conf`) et une page de test `public/index.php`. Il n'y a ni lint ni tests.
 
 ```bash
-docker compose up -d --build        # dev : http://localhost:8080, public/ monté en volume
+docker compose -f compose.yaml -f compose.dev.yaml up -d --build   # dev : http://localhost:8080
 docker compose down
-docker compose -f compose.yaml up -d --build   # comme en prod : sans volume ni port publié
+docker compose up -d --build   # prod (compose.yaml seul) : aucun port publié sur l'hôte
 ```
 
-- `compose.yaml` est la base commune dev/prod (code copié dans les images, aucun volume).
-- `compose.override.yaml` ajoute le port 8080 et le volume `./public` ; Docker Compose le charge automatiquement, sauf si `-f compose.yaml` est passé explicitement. Les réglages propres au dev vont dans ce fichier, jamais dans `compose.yaml`.
-- Le contexte de build est la racine du dépôt, pour que `public/` soit accessible aux deux Dockerfile.
+- `compose.yaml` est la configuration de **production** déployée par Dokploy sur http://deploy.cf2m.tech/ : code figé dans les images, aucun volume, nginx en `expose: 80` (pas de `ports:`). Le domaine, les labels Traefik et le réseau `dokploy-network` sont ajoutés par Dokploy (onglet Domains, service `nginx`, port 80) : ne pas les écrire dans le compose.
+- `compose.dev.yaml` ajoute le port 8080, les volumes `./public` et `PHP_OPCACHE_VALIDATE_TIMESTAMPS=1`. Il ne doit pas être renommé `compose.override.yaml`, sinon il risquerait d'être chargé automatiquement en prod. Les réglages propres au dev vont dans ce fichier, jamais dans `compose.yaml`.
+- Le contexte de build est la racine du dépôt, pour que `public/` et `docker/` soient accessibles aux deux Dockerfile.
 
 Points d'architecture :
 - Les deux images copient `public/` dans `/var/www/html/public` : nginx sert les fichiers statiques et PHP-FPM exécute les `.php`. Ce chemin doit rester identique dans les deux images, sinon `SCRIPT_FILENAME` ne correspond plus.
-- nginx joint PHP-FPM via `fastcgi_pass php:9000` : le conteneur PHP doit s'appeler `php` sur le réseau Docker (nom de service dans un futur compose).
+- nginx joint PHP-FPM via `fastcgi_pass php:9000` : le service PHP doit s'appeler `php`.
+- `docker/php/conf.d/prod.ini` fixe `opcache.validate_timestamps` à partir de la variable d'environnement `PHP_OPCACHE_VALIDATE_TIMESTAMPS` (0 par défaut dans le Dockerfile, 1 en dev). En prod, tout changement de code passe donc par une reconstruction de l'image.
 
 ## Objectif (d'après le README)
 
@@ -38,4 +39,4 @@ Garder les mêmes images en dev et en prod. Le but du projet est de vérifier qu
 ## Conventions
 
 - Les branches sont nommées `feature/NN-description` (par exemple `feature/01-create-claude-init`), et les PR ciblent `main`.
-- Le développeur utilise JetBrains PhpStorm (`.idea/` est ignoré par git) sous WSL2. Attention aux fins de ligne : les copies de travail de `README.md` et `.gitignore` ont été converties en CRLF alors que les versions commitées sont en LF, donc git affiche toutes les lignes comme modifiées. Écrire les nouveaux fichiers en LF, surtout les scripts shell, les Dockerfile et les configurations nginx qui tournent dans des conteneurs Linux.
+- Le développeur utilise JetBrains PhpStorm (`.idea/` est ignoré par git) sous WSL2. Attention aux fins de ligne : l'IDE peut convertir des fichiers en CRLF (c'est arrivé à `.gitignore`), et git affiche alors toutes les lignes comme modifiées. Écrire les nouveaux fichiers en LF, surtout les scripts shell, les Dockerfile et les configurations nginx qui tournent dans des conteneurs Linux.

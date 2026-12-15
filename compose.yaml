@@ -1,5 +1,7 @@
-# Configuration de base, commune au dev et à la prod (Dokploy).
-# Le code est celui copié dans les images : aucun volume ici.
+# Configuration de production, déployée par Dokploy sur http://deploy.cf2m.tech/
+# Le code est celui copié dans les images : aucun volume, aucun port publié sur l'hôte.
+# Le domaine est rattaché au service « nginx » (port 80) dans l'onglet Domains de Dokploy,
+# qui ajoute lui-même les labels Traefik et le réseau dokploy-network.
 services:
   # Le nom « php » est utilisé par nginx (fastcgi_pass php:9000) : ne pas le changer.
   php:
@@ -14,4 +16,7 @@ services:
       dockerfile: docker/nginx/Dockerfile
     depends_on:
       - php
+    # Accessible uniquement depuis le réseau Docker (Traefik), pas depuis l'hôte
+    expose:
+      - "80"
     restart: unless-stopped
