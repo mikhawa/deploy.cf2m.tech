@@ -10,7 +10,18 @@ Les consignes de l'utilisateur (langue, git, etc.) sont dans `MEMOIRE.md`, à li
 
 ## État du projet
 
-Le dépôt n'en est qu'à ses débuts. Il ne contient que `README.md` et `.gitignore`. Il n'y a encore ni Dockerfile, ni fichier compose, ni code PHP, ni dossier `public/`, donc aucune commande de build, de lint ou de test. Mettre ce fichier à jour dès qu'ils existeront.
+Le dépôt contient les deux Dockerfile (`docker/php/Dockerfile`, `docker/nginx/Dockerfile`), la configuration nginx (`docker/nginx/default.conf`) et une page de test `public/index.php`. Il n'y a pas encore de fichier compose, ni de lint ou de tests.
+
+Les deux images se construisent depuis la racine du dépôt (le contexte de build doit inclure `public/`) :
+
+```bash
+docker build -f docker/php/Dockerfile -t deploy-cf2m-php .
+docker build -f docker/nginx/Dockerfile -t deploy-cf2m-nginx .
+```
+
+Points d'architecture :
+- Les deux images copient `public/` dans `/var/www/html/public` : nginx sert les fichiers statiques et PHP-FPM exécute les `.php`. Ce chemin doit rester identique dans les deux images, sinon `SCRIPT_FILENAME` ne correspond plus.
+- nginx joint PHP-FPM via `fastcgi_pass php:9000` : le conteneur PHP doit s'appeler `php` sur le réseau Docker (nom de service dans un futur compose).
 
 ## Objectif (d'après le README)
 
