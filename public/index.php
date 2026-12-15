@@ -1,7 +1,9 @@
 <?php
 // Page de test : vérifie que nginx transmet bien les requêtes à PHP-FPM
 declare(strict_types=1);
-$hasard = bin2hex(random_bytes(32));
+for($i=1;$i<=10;$i++) {
+    $hasard[] = bin2hex(random_bytes(32));
+}
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -12,6 +14,10 @@ $hasard = bin2hex(random_bytes(32));
 <body>
     <h1>deploy.cf2m.tech</h1>
     <p>PHP <?= htmlspecialchars(PHP_VERSION) ?> fonctionne derrière nginx.</p>
-    <p><?=$hasard?></p>
+    <p><?php
+        foreach($hasard as $h) {
+            echo $h."<br>";
+        }
+        ?></p>
 </body>
 </html>
