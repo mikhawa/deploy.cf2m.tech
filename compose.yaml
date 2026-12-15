@@ -1,0 +1,17 @@
+# Configuration de base, commune au dev et à la prod (Dokploy).
+# Le code est celui copié dans les images : aucun volume ici.
+services:
+  # Le nom « php » est utilisé par nginx (fastcgi_pass php:9000) : ne pas le changer.
+  php:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    restart: unless-stopped
+
+  nginx:
+    build:
+      context: .
+      dockerfile: docker/nginx/Dockerfile
+    depends_on:
+      - php
+    restart: unless-stopped

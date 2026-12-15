@@ -10,14 +10,17 @@ Les consignes de l'utilisateur (langue, git, etc.) sont dans `MEMOIRE.md`, à li
 
 ## État du projet
 
-Le dépôt contient les deux Dockerfile (`docker/php/Dockerfile`, `docker/nginx/Dockerfile`), la configuration nginx (`docker/nginx/default.conf`) et une page de test `public/index.php`. Il n'y a pas encore de fichier compose, ni de lint ou de tests.
-
-Les deux images se construisent depuis la racine du dépôt (le contexte de build doit inclure `public/`) :
+Le dépôt contient les deux Dockerfile (`docker/php/Dockerfile`, `docker/nginx/Dockerfile`), la configuration nginx (`docker/nginx/default.conf`) et une page de test `public/index.php`. Il n'y a ni lint ni tests.
 
 ```bash
-docker build -f docker/php/Dockerfile -t deploy-cf2m-php .
-docker build -f docker/nginx/Dockerfile -t deploy-cf2m-nginx .
+docker compose up -d --build        # dev : http://localhost:8080, public/ monté en volume
+docker compose down
+docker compose -f compose.yaml up -d --build   # comme en prod : sans volume ni port publié
 ```
+
+- `compose.yaml` est la base commune dev/prod (code copié dans les images, aucun volume).
+- `compose.override.yaml` ajoute le port 8080 et le volume `./public` ; Docker Compose le charge automatiquement, sauf si `-f compose.yaml` est passé explicitement. Les réglages propres au dev vont dans ce fichier, jamais dans `compose.yaml`.
+- Le contexte de build est la racine du dépôt, pour que `public/` soit accessible aux deux Dockerfile.
 
 Points d'architecture :
 - Les deux images copient `public/` dans `/var/www/html/public` : nginx sert les fichiers statiques et PHP-FPM exécute les `.php`. Ce chemin doit rester identique dans les deux images, sinon `SCRIPT_FILENAME` ne correspond plus.
