@@ -1,0 +1,4 @@
+# Fichiers inutiles dans le contexte de build Docker
+.git
+.idea
+*.md
