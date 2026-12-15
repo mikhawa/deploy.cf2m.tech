@@ -1,7 +1,7 @@
 <?php
 // Page de test : vérifie que nginx transmet bien les requêtes à PHP-FPM
 declare(strict_types=1);
-for($i=1;$i<=10;$i++) {
+for($i=1;$i<=100;$i++) {
     $hasard[] = bin2hex(random_bytes(32));
 }
 ?>
