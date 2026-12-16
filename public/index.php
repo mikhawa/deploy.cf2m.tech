@@ -18,7 +18,7 @@ for($i=1;$i<=100;$i++) {
 <body>
     <h1>deploy.cf2m.tech</h1>
     <p>PHP <?= htmlspecialchars(PHP_VERSION) ?> fonctionne derrière nginx.</p>
-    <p>Dokploy sur Ubuntu 24.04, kvm 2 Hostinger</p>
+    <p>Dokploy sur Ubuntu 24.04, <a href="https://www.hostinger.com/vps-hosting?REFERRALCODE=1MICHAEL30" target="_blank">kvm 2 Hostinger</a></p>
     <h2>Stagiaires Web 2026</h2>
     <p><a href="https://julia.cf2m.tech/" target="_blank">Souffle & Anche</a> Par Juilia</p>
     <p><a href="https://robin.cf2m.tech/" target="_blank">L'Âme & l'Archet</a> Par Robin</p>
