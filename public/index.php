@@ -18,6 +18,8 @@ for($i=1;$i<=100;$i++) {
 <body>
     <h1>deploy.cf2m.tech</h1>
     <p>PHP <?= htmlspecialchars(PHP_VERSION) ?> fonctionne derrière nginx.</p>
+    <h2>Stagiaires Web 2026</h2>
+    <p><a href="https://julia.cf2m.tech/" target="_blanck">Souffle & Anche</a> Par Juilia</p>
     <h2>100x bin2hex(random_bytes(64))</h2>
     <p><?php
         foreach($hasard as $h) {
