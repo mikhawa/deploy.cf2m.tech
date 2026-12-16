@@ -20,6 +20,8 @@ for($i=1;$i<=100;$i++) {
     <p>PHP <?= htmlspecialchars(PHP_VERSION) ?> fonctionne derrière nginx.</p>
     <h2>Stagiaires Web 2026</h2>
     <p><a href="https://julia.cf2m.tech/" target="_blanck">Souffle & Anche</a> Par Juilia</p>
+    <hr>
+    <p><a href="https://matomo.cf2m.tech/index.php?module=MultiSites&action=index&date=yesterday&period=day&idSite=2 target="_blanck">Statistiques via</a> Matomo</p>
     <h2>100x bin2hex(random_bytes(64))</h2>
     <p><?php
         foreach($hasard as $h) {
