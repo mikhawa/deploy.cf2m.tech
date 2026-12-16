@@ -1,50 +1,297 @@
 <?php
-// Page de test : vérifie que nginx transmet bien les requêtes à PHP-FPM
+// Page d'accueil : présente les sites des stagiaires Web 2026 du CF2M
 declare(strict_types=1);
-for($i=1;$i<=100;$i++) {
-    try {
-        $hasard[] = bin2hex(random_bytes(128));
-    } catch (\Random\RandomException $e) {
-        die($e->getMessage());
-    }
+
+/**
+ * Les 13 stagiaires de la promotion.
+ * Pour ajouter un site : remplir 'titre' et 'url' (et 'prenom' si besoin).
+ * Une entrée sans 'url' s'affiche comme « en préparation ».
+ */
+$stagiaires = [
+    ['prenom' => 'Julia', 'titre' => 'Souffle & Anche',  'url' => 'https://julia.cf2m.tech/'],
+    ['prenom' => 'Robin', 'titre' => "L'Âme & l'Archet", 'url' => 'https://robin.cf2m.tech/'],
+    ['prenom' => '', 'titre' => '', 'url' => ''],
+    ['prenom' => '', 'titre' => '', 'url' => ''],
+    ['prenom' => '', 'titre' => '', 'url' => ''],
+    ['prenom' => '', 'titre' => '', 'url' => ''],
+    ['prenom' => '', 'titre' => '', 'url' => ''],
+    ['prenom' => '', 'titre' => '', 'url' => ''],
+    ['prenom' => '', 'titre' => '', 'url' => ''],
+    ['prenom' => '', 'titre' => '', 'url' => ''],
+    ['prenom' => '', 'titre' => '', 'url' => ''],
+    ['prenom' => '', 'titre' => '', 'url' => ''],
+    ['prenom' => '', 'titre' => '', 'url' => ''],
+];
+
+// Les sites en ligne d'abord (triés par prénom), puis les places en préparation
+$enLigne = array_values(array_filter($stagiaires, fn(array $s): bool => $s['url'] !== ''));
+$enPreparation = array_values(array_filter($stagiaires, fn(array $s): bool => $s['url'] === ''));
+usort($enLigne, fn(array $a, array $b): int => strcoll($a['prenom'], $b['prenom']));
+
+$total = count($stagiaires);
+$nbEnLigne = count($enLigne);
+
+function e(string $texte): string
+{
+    return htmlspecialchars($texte, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+}
+
+function domaine(string $url): string
+{
+    return (string) parse_url($url, PHP_URL_HOST);
 }
 ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="utf-8">
-    <title>deploy.cf2m.tech</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Stagiaires Web 2026 · CF2M</title>
+    <meta name="description" content="Les sites réalisés par les <?= $total ?> stagiaires de la formation Web 2026 du CF2M.">
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link rel="stylesheet" href="https://fonts.bunny.net/css?family=source-serif-4:400,400i,600&display=swap">
+    <style>
+        :root {
+            --erable: #f4eee4;   /* fond : bois clair */
+            --sciure: #e6dccb;   /* filets et survol */
+            --chene: #9a7652;    /* bois moyen */
+            --noyer: #3e2c20;    /* texte : bois sombre */
+            --ecorce: #7a6656;   /* texte secondaire */
+            --mousse: #56633f;   /* liens */
+            --police: "Source Serif 4", Georgia, serif;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        html { -webkit-text-size-adjust: 100%; }
+
+        body {
+            margin: 0;
+            font-family: var(--police);
+            font-size: 1.125rem;
+            line-height: 1.6;
+            color: var(--noyer);
+            background: var(--erable);
+        }
+
+        a { color: var(--mousse); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+
+        :focus-visible {
+            outline: 2px solid var(--mousse);
+            outline-offset: 3px;
+        }
+
+        .contenu {
+            width: min(100% - 2.5rem, 52rem);
+            margin-inline: auto;
+        }
+
+        /* En-tête */
+        .entete {
+            padding-block: clamp(3rem, 9vw, 6rem) clamp(2rem, 5vw, 3rem);
+        }
+
+        .entete__ecole {
+            margin: 0 0 2.5rem;
+            color: var(--ecorce);
+            font-size: 1rem;
+        }
+
+        .entete h1 {
+            margin: 0;
+            font-weight: 400;
+            font-size: clamp(2.25rem, 6vw, 3.75rem);
+            line-height: 1.1;
+            letter-spacing: -0.015em;
+        }
+
+        .entete__texte {
+            max-width: 36rem;
+            margin: 1.25rem 0 0;
+            color: var(--ecorce);
+        }
+
+        /* Jauge : une latte par stagiaire, en chêne quand le site est en ligne */
+        .jauge {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            font-size: 0.9375rem;
+            color: var(--ecorce);
+        }
+
+        .jauge ol {
+            display: flex;
+            gap: 3px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .jauge li {
+            width: 0.5rem;
+            height: 1.25rem;
+            background: var(--sciure);
+        }
+
+        .jauge li.pleine { background: var(--chene); }
+
+        /* Liste des sites : une ligne par site, toute la ligne est cliquable */
+        .sites {
+            padding-block: 1rem clamp(3rem, 8vw, 5rem);
+        }
+
+        .sites h2 {
+            margin: 0 0 0.75rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--ecorce);
+        }
+
+        .liste {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            border-top: 1px solid var(--chene);
+        }
+
+        .liste li { border-bottom: 1px solid var(--sciure); }
+
+        .site {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: baseline;
+            gap: 0.125rem 2rem;
+            padding: 1.1rem 0.75rem;
+            margin-inline: -0.75rem;
+            color: var(--noyer);
+            text-decoration: none;
+            transition: background-color 0.15s ease;
+        }
+
+        .site__titre {
+            font-size: clamp(1.375rem, 3vw, 1.75rem);
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        .site__auteur {
+            grid-column: 1;
+            color: var(--ecorce);
+            font-size: 1rem;
+            font-style: italic;
+        }
+
+        .site__auteur strong { font-weight: 400; }
+
+        .site__domaine {
+            grid-column: 2;
+            grid-row: 1 / span 2;
+            align-self: center;
+            font-size: 0.9375rem;
+            color: var(--mousse);
+            white-space: nowrap;
+        }
+
+        a.site:hover,
+        a.site:focus-visible { background: var(--sciure); }
+
+        a.site:focus-visible { outline-offset: 0; }
+
+        a.site:hover .site__domaine,
+        a.site:focus-visible .site__domaine { text-decoration: underline; }
+
+        .site--attente .site__titre {
+            color: var(--ecorce);
+            font-weight: 400;
+        }
+
+        .site--attente .site__domaine { color: var(--ecorce); }
+
+        /* Informations techniques sur l'hébergement, sous le titre */
+        .infos {
+            margin-top: 1rem;
+            color: var(--ecorce);
+            font-size: 0.9375rem;
+            line-height: 1.5;
+        }
+
+        .infos p { margin: 0; }
+
+        @media (max-width: 36rem) {
+            .site { grid-template-columns: 1fr; }
+            .site__domaine { grid-column: 1; grid-row: auto; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .site { transition: none; }
+        }
+    </style>
 </head>
 <body>
-    <h1>deploy.cf2m.tech</h1>
-    <p>PHP <?= htmlspecialchars(PHP_VERSION) ?> fonctionne derrière nginx.</p>
-    <p>Dokploy sur Ubuntu 24.04, <a href="https://www.hostinger.com/vps-hosting?REFERRALCODE=1MICHAEL30" target="_blank">kvm 2 Hostinger</a></p>
-    <h2>Stagiaires Web 2026</h2>
-    <p><a href="https://julia.cf2m.tech/" target="_blank">Souffle & Anche</a> Par Juilia</p>
-    <p><a href="https://robin.cf2m.tech/" target="_blank">L'Âme & l'Archet</a> Par Robin</p>
-    <hr>
-    <p><a href="https://matomo.cf2m.tech/index.php?module=MultiSites&action=index&idSite=1&period=day&date=yesterday" target="_blank">Statistiques via</a> Matomo</p>
-    <h2>100x bin2hex(random_bytes(128))</h2>
-    <p><?php
-        foreach($hasard as $h) {
-            echo $h."<br>";
-        }
-        ?></p>
-    <!-- Matomo -->
-<script>
-  var _paq = window._paq = window._paq || [];
-  /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
-  _paq.push(['trackPageView']);
-  _paq.push(['enableLinkTracking']);
-  (function() {
-    var u="//matomo.cf2m.tech/";
-    _paq.push(['setTrackerUrl', u+'matomo.php']);
-    _paq.push(['setSiteId', '1']);
-    var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
-    g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
-  })();
-</script>
-<!-- End Matomo Code -->
+    <header class="entete">
+        <div class="contenu">
+            <p class="entete__ecole"><a href="https://www.cf2m.be/" target="_blank" rel="noopener">CF2M</a>, stagiaires Web 2026</p>
+            <h1>Les TFE de nos stagiaires 2026</h1>
+            <div class="infos">
+                <p>
+                    Servi par PHP <?= e(PHP_VERSION) ?> et nginx, déployé avec Dokploy sur Ubuntu 24.04
+                    (<a href="https://www.hostinger.com/vps-hosting?REFERRALCODE=1MICHAEL30" target="_blank" rel="noopener">VPS KVM 2 Hostinger</a>).
+                </p>
+                <p>
+                    <a href="https://matomo.cf2m.tech/index.php?module=MultiSites&amp;action=index&amp;idSite=1&amp;period=day&amp;date=yesterday" target="_blank" rel="noopener">Voir les statistiques de visite</a> (Matomo)
+                </p>
+            </div>
+            <p class="entete__texte">
+                Chaque stagiaire a conçu, développé et mis en ligne son propre site.
+                Voici leurs travaux, hébergés sur cf2m.tech.
+            </p>
 
+        </div>
+    </header>
+
+    <main class="sites">
+        <div class="contenu">
+            <h2>Les sites</h2>
+            <ul class="liste">
+                <?php foreach ($enLigne as $s): ?>
+                    <li>
+                        <a class="site" href="<?= e($s['url']) ?>" target="_blank" rel="noopener">
+                            <span class="site__titre"><?= e($s['titre']) ?></span>
+                            <span class="site__auteur">par <strong><?= e($s['prenom']) ?></strong></span>
+                            <span class="site__auteur">Création d'un site d'e-commerce factice sur les instruments de musique en Symfony avec les agents Claudes et autres IA</span>
+                            <span class="site__domaine"><?= e(domaine($s['url'])) ?></span>
+                        </a>
+                    </li>
+                <?php endforeach; ?>
+                <?php foreach ($enPreparation as $s): ?>
+                    <li>
+                        <div class="site site--attente">
+                            <span class="site__titre"><?= $s['titre'] !== '' ? e($s['titre']) : 'Site à venir' ?></span>
+                            <span class="site__auteur"><?= $s['prenom'] !== '' ? 'par <strong>' . e($s['prenom']) . '</strong>' : 'Stagiaire de la promotion 2026' ?></span>
+                            <span class="site__domaine">En préparation</span>
+                        </div>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    </main>
+
+    <!-- Matomo -->
+    <script>
+        var _paq = window._paq = window._paq || [];
+        /* tracker methods like "setCustomDimension" should be called before "trackPageView" */
+        _paq.push(['trackPageView']);
+        _paq.push(['enableLinkTracking']);
+        (function() {
+            var u="//matomo.cf2m.tech/";
+            _paq.push(['setTrackerUrl', u+'matomo.php']);
+            _paq.push(['setSiteId', '1']);
+            var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+            g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+        })();
+    </script>
+    <!-- End Matomo Code -->
 </body>
 </html>
