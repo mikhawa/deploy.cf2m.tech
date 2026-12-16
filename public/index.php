@@ -10,7 +10,7 @@ declare(strict_types=1);
 $stagiaires = [
     ['prenom' => 'Julia', 'titre' => 'Souffle & Anche',  'url' => 'https://julia.cf2m.tech/'],
     ['prenom' => 'Robin', 'titre' => "L'Âme & l'Archet", 'url' => 'https://robin.cf2m.tech/'],
-    ['prenom' => '', 'titre' => '', 'url' => ''],
+    ['prenom' => 'Laetitia', 'titre' => 'Maison Clavier', 'url' => 'https://laetitia.cf2m.tech/'],
     ['prenom' => '', 'titre' => '', 'url' => ''],
     ['prenom' => '', 'titre' => '', 'url' => ''],
     ['prenom' => '', 'titre' => '', 'url' => ''],
