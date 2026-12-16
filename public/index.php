@@ -23,7 +23,7 @@ for($i=1;$i<=100;$i++) {
     <p><a href="https://robin.cf2m.tech/" target="_blank">L'Âme & l'Archet</a> Par Robin</p>
     <hr>
     <p><a href="https://matomo.cf2m.tech/index.php?module=MultiSites&action=index&idSite=1&period=day&date=yesterday" target="_blank">Statistiques via</a> Matomo</p>
-    <h2>100x bin2hex(random_bytes(64))</h2>
+    <h2>100x bin2hex(random_bytes(128))</h2>
     <p><?php
         foreach($hasard as $h) {
             echo $h."<br>";
