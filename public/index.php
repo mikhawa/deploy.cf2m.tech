@@ -3,7 +3,7 @@
 declare(strict_types=1);
 for($i=1;$i<=100;$i++) {
     try {
-        $hasard[] = bin2hex(random_bytes(64));
+        $hasard[] = bin2hex(random_bytes(128));
     } catch (\Random\RandomException $e) {
         die($e->getMessage());
     }
@@ -21,7 +21,7 @@ for($i=1;$i<=100;$i++) {
     <h2>Stagiaires Web 2026</h2>
     <p><a href="https://julia.cf2m.tech/" target="_blank">Souffle & Anche</a> Par Juilia</p>
     <hr>
-    <p><a href="https://matomo.cf2m.tech/index.php?module=MultiSites&action=index&date=yesterday&period=day&idSite=2 target="_blank">Statistiques via</a> Matomo</p>
+    <p><a href="https://matomo.cf2m.tech/index.php?module=MultiSites&action=index&idSite=1&period=day&date=yesterday" target="_blank">Statistiques via</a> Matomo</p>
     <h2>100x bin2hex(random_bytes(64))</h2>
     <p><?php
         foreach($hasard as $h) {
