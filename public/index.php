@@ -240,7 +240,7 @@ function domaine(string $url): string
                     (<a href="https://www.hostinger.com/vps-hosting?REFERRALCODE=1MICHAEL30" target="_blank" rel="noopener">VPS KVM 2 Hostinger</a>).
                 </p>
                 <p>
-                    <a href="https://matomo.cf2m.tech/index.php?module=MultiSites&amp;action=index&amp;idSite=1&amp;period=day&amp;date=yesterday" target="_blank" rel="noopener">Voir les statistiques de visite</a> (Matomo)
+                    <a href="https://matomo.cf2m.tech/index.php?module=MultiSites&action=index&idSite=1&period=day&date=today" target="_blank" rel="noopener">Voir les statistiques de visite</a> (Matomo)
                 </p>
             </div>
             <p class="entete__texte">
