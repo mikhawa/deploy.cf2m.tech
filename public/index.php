@@ -40,6 +40,16 @@ function domaine(string $url): string
 {
     return (string) parse_url($url, PHP_URL_HOST);
 }
+
+/**
+ * URL de la miniature d'un site, générée par le service de capture d'écran WordPress mShots.
+ * Les sites des stagiaires interdisent l'affichage en iframe (X-Frame-Options), d'où une capture.
+ * Au premier appel, mShots renvoie une image d'attente le temps de faire la capture.
+ */
+function miniature(string $url): string
+{
+    return 'https://s.wordpress.com/mshots/v1/' . rawurlencode($url) . '?w=640&h=400';
+}
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -170,6 +180,37 @@ function domaine(string $url): string
             transition: background-color 0.15s ease;
         }
 
+        /* Ligne avec miniature : miniature | textes | domaine */
+        .site--miniature {
+            grid-template-columns: 10rem 1fr auto;
+            align-items: start;
+            column-gap: 1.5rem;
+        }
+
+        .site--miniature > * { grid-column: 2; }
+
+        .site__miniature {
+            grid-column: 1;
+            grid-row: 1 / span 3;
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+            object-position: top;
+            border: 1px solid var(--sciure);
+            background: var(--sciure);
+            transition: border-color 0.15s ease;
+        }
+
+        a.site:hover .site__miniature,
+        a.site:focus-visible .site__miniature { border-color: var(--chene); }
+
+        .site--miniature .site__domaine {
+            grid-column: 3;
+            grid-row: 1 / span 3;
+        }
+
         .site__titre {
             font-size: clamp(1.375rem, 3vw, 1.75rem);
             font-weight: 600;
@@ -222,10 +263,14 @@ function domaine(string $url): string
         @media (max-width: 36rem) {
             .site { grid-template-columns: 1fr; }
             .site__domaine { grid-column: 1; grid-row: auto; }
+            .site--miniature > *,
+            .site--miniature .site__domaine,
+            .site__miniature { grid-column: 1; grid-row: auto; }
+            .site__miniature { margin-bottom: 0.75rem; }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .site { transition: none; }
+            .site, .site__miniature { transition: none; }
         }
     </style>
 </head>
