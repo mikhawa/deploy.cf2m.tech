@@ -42,13 +42,17 @@ function domaine(string $url): string
 }
 
 /**
- * URL de la miniature d'un site, générée par le service de capture d'écran WordPress mShots.
+ * Chemin de la miniature d'un site : public/img/miniatures/<sous-domaine>.png,
+ * générée par scripts/miniatures.sh (capture d'écran avec Chromium).
  * Les sites des stagiaires interdisent l'affichage en iframe (X-Frame-Options), d'où une capture.
- * Au premier appel, mShots renvoie une image d'attente le temps de faire la capture.
+ * Renvoie null si la miniature n'a pas encore été générée.
  */
-function miniature(string $url): string
+function miniature(string $url): ?string
 {
-    return 'https://s.wordpress.com/mshots/v1/' . rawurlencode($url) . '?w=640&h=400';
+    $nom = explode('.', domaine($url))[0];
+    $chemin = 'img/miniatures/' . $nom . '.png';
+
+    return is_file(__DIR__ . '/' . $chemin) ? '/' . $chemin : null;
 }
 ?>
 <!DOCTYPE html>
@@ -288,7 +292,7 @@ function miniature(string $url): string
                 <p>
                     <a href="https://matomo.cf2m.tech/index.php?module=MultiSites&action=index&idSite=1&period=day&date=today" target="_blank" rel="noopener">Voir les statistiques de visite</a> (<b>Matomo</b>  | PHP | MySQL | Javascript)
                     <hr>
-                    <a href="https://muffet.cf2m.tech/" target="_blank">Voir l'utilisation serveur</a> (<b>Muffet</b> | GO | Bash | JSON | JavaScript)
+                    <a href="https://muffet.cf2m.tech/" target="_blank">Voir l'utilisation serveur</a> (<b>Muffet</b> | GO | Bash | log to JSON | JavaScript)
                     
                 </p>
                 <hr>
@@ -307,7 +311,12 @@ function miniature(string $url): string
             <ul class="liste">
                 <?php foreach ($enLigne as $s): ?>
                     <li>
-                        <a class="site" href="<?= e($s['url']) ?>" target="_blank" rel="noopener">
+                        <?php $image = miniature($s['url']); ?>
+                        <a class="site<?= $image !== null ? ' site--miniature' : '' ?>" href="<?= e($s['url']) ?>" target="_blank" rel="noopener">
+                            <?php if ($image !== null): ?>
+                                <img class="site__miniature" src="<?= e($image) ?>"
+                                     width="640" height="400" loading="lazy" alt="">
+                            <?php endif; ?>
                             <span class="site__titre"><?= e($s['titre']) ?></span>
                             <span class="site__auteur">par <strong><?= e($s['prenom']) ?></strong></span>
                             <span class="site__auteur">Création d'un site d'e-commerce factice sur les instruments de musique en Symfony avec les agents Claudes et autres IA</span>
