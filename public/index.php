@@ -11,7 +11,7 @@ $stagiaires = [
     ['prenom' => 'Julia', 'titre' => 'Souffle & Anche',  'url' => 'https://julia.cf2m.tech/'],
     ['prenom' => 'Robin', 'titre' => "L'Âme & l'Archet", 'url' => 'https://robin.cf2m.tech/'],
     ['prenom' => 'Laetitia', 'titre' => 'Maison Clavier', 'url' => 'https://laetitia.cf2m.tech/'],
-    ['prenom' => '', 'titre' => '', 'url' => ''],
+    ['prenom' => 'Irina', 'titre' => 'Souffle des Carpates', 'url' => 'https://irina.cf2m.tech/'],
     ['prenom' => '', 'titre' => '', 'url' => ''],
     ['prenom' => '', 'titre' => '', 'url' => ''],
     ['prenom' => '', 'titre' => '', 'url' => ''],
@@ -212,7 +212,26 @@ function miniature(string $url): ?string
 
         .site--miniature .site__domaine {
             grid-column: 3;
-            grid-row: 1 / span 3;
+            grid-row: 1 / span 2;
+        }
+
+        /* Description : sur toute la largeur restante, sous le titre et le domaine */
+        .site__description {
+            grid-column: 1 / -1;
+            margin-top: 0.35rem;
+            color: var(--ecorce);
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .site--miniature .site__auteur {
+            grid-column: 2;
+            grid-row: 2;
+        }
+
+        .site--miniature .site__description {
+            grid-column: 2 / -1;
+            grid-row: 3;
         }
 
         .site__titre {
@@ -269,6 +288,8 @@ function miniature(string $url): ?string
             .site__domaine { grid-column: 1; grid-row: auto; }
             .site--miniature > *,
             .site--miniature .site__domaine,
+            .site--miniature .site__auteur,
+            .site--miniature .site__description,
             .site__miniature { grid-column: 1; grid-row: auto; }
             .site__miniature { margin-bottom: 0.75rem; }
         }
@@ -319,7 +340,7 @@ function miniature(string $url): ?string
                             <?php endif; ?>
                             <span class="site__titre"><?= e($s['titre']) ?></span>
                             <span class="site__auteur">par <strong><?= e($s['prenom']) ?></strong></span>
-                            <span class="site__auteur">Création d'un site d'e-commerce factice sur les instruments de musique en Symfony avec les agents Claudes et autres IA</span>
+                            <span class="site__description">Création d'un site d'e-commerce factice sur les instruments de musique en Symfony avec les agents Claudes et autres IA</span>
                             <span class="site__domaine"><?= e(domaine($s['url'])) ?></span>
                         </a>
                     </li>
