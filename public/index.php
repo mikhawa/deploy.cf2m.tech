@@ -8,19 +8,19 @@ declare(strict_types=1);
  * Une entrée sans 'url' s'affiche comme « en préparation ».
  */
 $stagiaires = [
-    ['prenom' => 'Julia', 'titre' => 'Souffle & Anche',  'url' => 'https://julia.cf2m.tech/'],
-    ['prenom' => 'Robin', 'titre' => "L'Âme & l'Archet", 'url' => 'https://robin.cf2m.tech/'],
-    ['prenom' => 'Laetitia', 'titre' => 'Maison Clavier', 'url' => 'https://laetitia.cf2m.tech/'],
-    ['prenom' => 'Irina', 'titre' => 'Souffle des Carpates', 'url' => 'https://irina.cf2m.tech/'],
-    ['prenom' => '', 'titre' => '', 'url' => ''],
-    ['prenom' => '', 'titre' => '', 'url' => ''],
-    ['prenom' => '', 'titre' => '', 'url' => ''],
-    ['prenom' => '', 'titre' => '', 'url' => ''],
-    ['prenom' => '', 'titre' => '', 'url' => ''],
-    ['prenom' => '', 'titre' => '', 'url' => ''],
-    ['prenom' => '', 'titre' => '', 'url' => ''],
-    ['prenom' => '', 'titre' => '', 'url' => ''],
-    ['prenom' => '', 'titre' => '', 'url' => ''],
+    ['prenom' => 'Julia', 'titre' => 'Souffle & Anche',  'url' => 'https://julia.cf2m.tech/', 'urlgithub' => 'https://github.com/julia-dm/TP-instruments-a-vent'],
+    ['prenom' => 'Robin', 'titre' => "L'Âme & l'Archet", 'url' => 'https://robin.cf2m.tech/', 'urlgithub' => 'https://github.com/KukichaBXL/TP-Instrument-corde-frott-e'],
+    ['prenom' => 'Laetitia', 'titre' => 'Maison Clavier', 'url' => 'https://laetitia.cf2m.tech/', 'urlgithub' => 'https://github.com/LaetitiaBraun/SymClaude'],
+    ['prenom' => 'Irina', 'titre' => 'Souffle des Carpates', 'url' => 'https://irina.cf2m.tech/', 'urlgithub' => 'https://github.com/iren-savastre/TP-WEB2026-Symfony-With-Claude'],
+    ['prenom' => '', 'titre' => '', 'url' => '','urlgithub' =>''],
+    ['prenom' => '', 'titre' => '', 'url' => '','urlgithub' =>''],
+    ['prenom' => '', 'titre' => '', 'url' => '','urlgithub' =>''],
+    ['prenom' => '', 'titre' => '', 'url' => '','urlgithub' =>''],
+    ['prenom' => '', 'titre' => '', 'url' => '','urlgithub' =>''],
+    ['prenom' => '', 'titre' => '', 'url' => '','urlgithub' =>''],
+    ['prenom' => '', 'titre' => '', 'url' => '','urlgithub' =>''],
+    ['prenom' => '', 'titre' => '', 'url' => '','urlgithub' =>''],
+    ['prenom' => '', 'titre' => '', 'url' => '','urlgithub' =>''],
 ];
 
 // Les sites en ligne d'abord (triés par prénom), puis les places en préparation
@@ -184,6 +184,25 @@ function miniature(string $url): ?string
             transition: background-color 0.15s ease;
         }
 
+        /* Site en ligne : le lien du titre couvre toute la ligne (pseudo-élément),
+           ce qui permet d'ajouter le lien GitHub sans imbriquer deux liens */
+        .site--en-ligne { position: relative; }
+
+        .site__lien {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .site__lien::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+        }
+
+        .site__lien:focus-visible { outline: none; }
+
+        .site__lien:focus-visible::after { outline: 2px solid var(--mousse); }
+
         /* Ligne avec miniature : miniature | textes | domaine */
         .site--miniature {
             grid-template-columns: 10rem 1fr auto;
@@ -207,10 +226,10 @@ function miniature(string $url): ?string
             transition: border-color 0.15s ease;
         }
 
-        a.site:hover .site__miniature,
-        a.site:focus-visible .site__miniature { border-color: var(--chene); }
+        .site--en-ligne:hover .site__miniature,
+        .site--en-ligne:has(.site__lien:focus-visible) .site__miniature { border-color: var(--chene); }
 
-        .site--miniature .site__domaine {
+        .site--miniature .site__liens {
             grid-column: 3;
             grid-row: 1 / span 2;
         }
@@ -249,22 +268,36 @@ function miniature(string $url): ?string
 
         .site__auteur strong { font-weight: 400; }
 
-        .site__domaine {
+        /* Colonne de droite : domaine du site et lien vers le code sur GitHub */
+        .site__liens {
             grid-column: 2;
             grid-row: 1 / span 2;
             align-self: center;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 0.25rem;
+        }
+
+        .site__domaine {
             font-size: 0.9375rem;
             color: var(--mousse);
             white-space: nowrap;
         }
 
-        a.site:hover,
-        a.site:focus-visible { background: var(--sciure); }
+        /* Au-dessus du lien qui couvre la ligne, pour rester cliquable */
+        .site__github {
+            position: relative;
+            z-index: 1;
+            font-size: 0.875rem;
+            white-space: nowrap;
+        }
 
-        a.site:focus-visible { outline-offset: 0; }
+        .site--en-ligne:hover,
+        .site--en-ligne:has(.site__lien:focus-visible) { background: var(--sciure); }
 
-        a.site:hover .site__domaine,
-        a.site:focus-visible .site__domaine { text-decoration: underline; }
+        .site--en-ligne:hover .site__domaine,
+        .site--en-ligne:has(.site__lien:focus-visible) .site__domaine { text-decoration: underline; }
 
         .site--attente .site__titre {
             color: var(--ecorce);
@@ -285,9 +318,9 @@ function miniature(string $url): ?string
 
         @media (max-width: 36rem) {
             .site { grid-template-columns: 1fr; }
-            .site__domaine { grid-column: 1; grid-row: auto; }
+            .site__liens { grid-column: 1; grid-row: auto; align-items: flex-start; }
             .site--miniature > *,
-            .site--miniature .site__domaine,
+            .site--miniature .site__liens,
             .site--miniature .site__auteur,
             .site--miniature .site__description,
             .site__miniature { grid-column: 1; grid-row: auto; }
@@ -333,16 +366,21 @@ function miniature(string $url): ?string
                 <?php foreach ($enLigne as $s): ?>
                     <li>
                         <?php $image = miniature($s['url']); ?>
-                        <a class="site<?= $image !== null ? ' site--miniature' : '' ?>" href="<?= e($s['url']) ?>" target="_blank" rel="noopener">
+                        <div class="site site--en-ligne<?= $image !== null ? ' site--miniature' : '' ?>">
                             <?php if ($image !== null): ?>
                                 <img class="site__miniature" src="<?= e($image) ?>"
                                      width="640" height="400" loading="lazy" alt="">
                             <?php endif; ?>
-                            <span class="site__titre"><?= e($s['titre']) ?></span>
+                            <a class="site__titre site__lien" href="<?= e($s['url']) ?>" target="_blank"><?= e($s['titre']) ?></a>
                             <span class="site__auteur">par <strong><?= e($s['prenom']) ?></strong></span>
                             <span class="site__description">Création d'un site d'e-commerce factice sur les instruments de musique en Symfony avec les agents Claudes et autres IA</span>
-                            <span class="site__domaine"><?= e(domaine($s['url'])) ?></span>
-                        </a>
+                            <span class="site__liens">
+                                <span class="site__domaine"><?= e(domaine($s['url'])) ?></span>
+                                <?php if (($s['urlgithub'] ?? '') !== ''): ?>
+                                    <a class="site__github" href="<?= e($s['urlgithub']) ?>" target="_blank" rel="noopener">Code sur GitHub</a>
+                                <?php endif; ?>
+                            </span>
+                        </div>
                     </li>
                 <?php endforeach; ?>
                 <?php foreach ($enPreparation as $s): ?>
