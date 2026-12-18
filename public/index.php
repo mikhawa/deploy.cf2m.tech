@@ -372,11 +372,11 @@ function miniature(string $url): ?string
                                 <img class="site__miniature" src="<?= e($image) ?>"
                                      width="640" height="400" loading="lazy" alt="">
                             <?php endif; ?>
-                            <a class="site__titre site__lien" href="<?= e($s['url']) ?>" target="_blank">Site -> <?= e($s['titre']) ?></a>
+                            <a class="site__titre site__lien" href="<?= e($s['url']) ?>" target="_blank"><?= e($s['titre']) ?></a>
                             <span class="site__auteur">par <strong><?= e($s['prenom']) ?></strong></span>
                             <span class="site__description">Création d'un site d'e-commerce factice sur les instruments de musique en Symfony avec les agents Claudes et autres IA</span>
                             <span class="site__liens">
-                                <span class="site__domaine"><?= e(domaine($s['url'])) ?></span>
+                                Site -> <span class="site__domaine"><?= e(domaine($s['url'])) ?></span>
                                 <?php if (($s['urlgithub'] ?? '') !== ''): ?>
                                     <a class="site__github" href="<?= e($s['urlgithub']) ?>" target="_blank" rel="noopener">Code du projet <img src="img/github.png" alt='github' width="16" height="16" ></a>
                                 <?php endif; ?>
