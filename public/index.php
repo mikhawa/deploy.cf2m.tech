@@ -372,7 +372,7 @@ function miniature(string $url): ?string
                                 <img class="site__miniature" src="<?= e($image) ?>"
                                      width="640" height="400" loading="lazy" alt="">
                             <?php endif; ?>
-                            <a class="site__titre site__lien" href="<?= e($s['url']) ?>" target="_blank"><?= e($s['titre']) ?></a>
+                            Site -> <a class="site__titre site__lien" href="<?= e($s['url']) ?>" target="_blank"><?= e($s['titre']) ?></a>
                             <span class="site__auteur">par <strong><?= e($s['prenom']) ?></strong></span>
                             <span class="site__description">Création d'un site d'e-commerce factice sur les instruments de musique en Symfony avec les agents Claudes et autres IA</span>
                             <span class="site__liens">
