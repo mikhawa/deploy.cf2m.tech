@@ -60,6 +60,7 @@ function miniature(string $url): ?string
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/x-icon" href="img/logo.png" />
     <title>Stagiaires Web 2026 · CF2M</title>
     <meta name="description" content="Les sites réalisés par les <?= $total ?> stagiaires de la formation Web 2026 du CF2M.">
     <link rel="preconnect" href="https://fonts.bunny.net">
