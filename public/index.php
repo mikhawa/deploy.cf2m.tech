@@ -376,7 +376,7 @@ function miniature(string $url): ?string
                             <span class="site__auteur">par <strong><?= e($s['prenom']) ?></strong></span>
                             <span class="site__description">Création d'un site d'e-commerce factice sur les instruments de musique en Symfony avec les agents Claudes et autres IA</span>
                             <span class="site__liens">
-                                <span class="site__domaine">Site -> <?= e(domaine($s['url'])) ?></span>
+                                <span class="site__domaine">https://<?= e(domaine($s['url'])) ?></span>
                                 <?php if (($s['urlgithub'] ?? '') !== ''): ?>
                                     <a class="site__github" href="<?= e($s['urlgithub']) ?>" target="_blank" rel="noopener">Code du projet <img src="img/github.png" alt='github' width="16" height="16" ></a>
                                 <?php endif; ?>
