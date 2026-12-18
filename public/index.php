@@ -378,7 +378,7 @@ function miniature(string $url): ?string
                             <span class="site__liens">
                                 <span class="site__domaine"><?= e(domaine($s['url'])) ?></span>
                                 <?php if (($s['urlgithub'] ?? '') !== ''): ?>
-                                    <a class="site__github" href="<?= e($s['urlgithub']) ?>" target="_blank" rel="noopener">Code sur GitHub</a>
+                                    <a class="site__github" href="<?= e($s['urlgithub']) ?>" target="_blank" rel="noopener"><img src="img/github.png" alt='github' width="35" height="35" >Code du projet</a>
                                 <?php endif; ?>
                             </span>
                         </div>
