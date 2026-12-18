@@ -66,13 +66,13 @@ function miniature(string $url): ?string
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link rel="stylesheet" href="https://fonts.bunny.net/css?family=source-serif-4:400,400i,600&display=swap">
     <!-- ?v= : date de modification du fichier, pour contourner le cache nginx de 30 jours -->
-    <link rel="stylesheet" href="/css/my.css?v=<?= bin2hex(random_bytes(8)) ?>)?>">
+    <link rel="stylesheet" href="/css/my.css?v=<?= bin2hex(random_bytes(8)) ?>">
 </head>
 <body>
     <header class="entete">
         <div class="contenu">
             <p class="entete__ecole"><a href="https://www.cf2m.be/" target="_blank" rel="noopener">CF2M</a>, stagiaires Web 2026</p>
-            <h1>Les TFE de nos stagiaires 2026</h1>
+            <h1>Les TFE de nos stagiaires Web Developer Full Stack 2026</h1>
             <div class="infos">
                 <p>
                     Servi par PHP <?= e(PHP_VERSION) ?> et nginx, déployé avec Dokploy sur Ubuntu 24.04
