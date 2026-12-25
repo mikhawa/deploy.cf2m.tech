@@ -2,6 +2,10 @@
 
 test de déploiement Docker
 
+## Dates de mises à jour
+- 2026-12-25
+- 
+
 ## Mode dev
 
 Création de 2 images docker, une pour PHP 8.5 et une autre pour nginx, pour pouvoir servir des fichiers depuis le dossier public du dossier actuel
