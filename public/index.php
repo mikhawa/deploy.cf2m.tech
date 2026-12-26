@@ -12,7 +12,7 @@ $stagiaires = [
     ['prenom' => 'Robin', 'titre' => "L'Âme & l'Archet", 'url' => 'https://robin.cf2m.tech/', 'urlgithub' => 'https://github.com/KukichaBXL/TP-Instrument-corde-frott-e'],
     ['prenom' => 'Laetitia', 'titre' => 'Maison Clavier', 'url' => 'https://laetitia.cf2m.tech/', 'urlgithub' => 'https://github.com/LaetitiaBraun/SymClaude'],
     ['prenom' => 'Irina', 'titre' => 'Souffle des Carpates', 'url' => 'https://irina.cf2m.tech/', 'urlgithub' => 'https://github.com/iren-savastre/TP-WEB2026-Symfony-With-Claude'],
-    ['prenom' => '', 'titre' => '', 'url' => '','urlgithub' =>''],
+    ['prenom' => 'Eiji', 'titre' => 'Médiator', 'url' => 'https://eiji.cf2m.tech/','urlgithub' =>'https://github.com/eiji-hbrs/Mediator'],
     ['prenom' => '', 'titre' => '', 'url' => '','urlgithub' =>''],
     ['prenom' => '', 'titre' => '', 'url' => '','urlgithub' =>''],
     ['prenom' => '', 'titre' => '', 'url' => '','urlgithub' =>''],
