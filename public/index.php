@@ -14,7 +14,7 @@ $stagiaires = [
     ['prenom' => 'Irina', 'titre' => 'Souffle des Carpates', 'url' => 'https://irina.cf2m.tech/', 'urlgithub' => 'https://github.com/iren-savastre/TP-WEB2026-Symfony-With-Claude'],
     ['prenom' => 'Eiji', 'titre' => 'Médiator', 'url' => 'https://eiji.cf2m.tech/','urlgithub' =>'https://github.com/eiji-hbrs/Mediator'],
     ['prenom' => 'Raphaël', 'titre' => 'Sylphéa L\'art du souffle', 'url' => 'https://raphael.cf2m.tech/','urlgithub' =>'https://github.com/raphaeldebot/SymClaude-mika'],
-    ['prenom' => '', 'titre' => '', 'url' => '','urlgithub' =>''],
+    ['prenom' => 'Bruce', 'titre' => 'Maison Lutherie', 'url' => 'https://bruce.cf2m.tech/','urlgithub' =>'https://github.com/Bruce-Wuthrich/Instrument_TI'],
     ['prenom' => '', 'titre' => '', 'url' => '','urlgithub' =>''],
     ['prenom' => '', 'titre' => '', 'url' => '','urlgithub' =>''],
     ['prenom' => '', 'titre' => '', 'url' => '','urlgithub' =>''],
