@@ -41,7 +41,7 @@ a { color: var(--mousse); text-underline-offset: 0.2em; text-decoration-thicknes
 
 /* En-tête */
 .entete {
-    padding-block: clamp(3rem, 9vw, 6rem) clamp(2rem, 5vw, 3rem);
+    padding-block: clamp(3rem, 9vw, 6rem) clamp(2rem, 5vw, 2rem);
 }
 
 .entete__ecole {

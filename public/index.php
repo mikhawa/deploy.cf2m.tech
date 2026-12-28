@@ -91,7 +91,6 @@ function miniature(string $url): ?string
                 Chaque stagiaire a conçu, développé et mis en ligne ses propres sites.
                 Voici leurs travaux, hébergés sur cf2m.tech.
             </p>
-
         </div>
     </header>
 
