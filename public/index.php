@@ -99,7 +99,7 @@ function miniature(string $url): ?string
         <div class="contenu">
             <h2 id="tp1">TFE 1 | Site e-commerce PHP/SQL complet sur les instruments de musique</h2>
             <h3>Stack Symfony 7.4 LTS, Doctrine, Symfony UX et EasyAdmin dans un environnement Docker en pilotant le projet avec Claude Code</h3>
-            <p>Les apprenants Webdev 2026 du CF2m construisent, en pilotant Claude Code (voir le <a href="https://github.com/mikhawa/Cours-Claude-Code-novembre-2026/blob/main/README.md" target="_blank" rel="noopener">cours de novembre 2026</a>), un site e-commerce factice d'instruments de musique en Symfony 7.4 LTS. Le site est un bac à sable : le code vise la qualité production, mais paiement, expédition et emails sont simulés. TFE du 30 novembre 2026 au 14 décembre 2026</p>
+            <p>Les apprenants Webdev 2026 du CF2m construisent, en pilotant Claude Code (voir le <a href="https://github.com/mikhawa/Cours-Claude-Code-novembre-2026/blob/main/README.md" target="_blank" rel="noopener">cours Claude Code de novembre 2026</a>), un site e-commerce factice d'instruments de musique en Symfony 7.4 LTS (voir le <a href="https://github.com/mikhawa/Symfony-7.4-LTS#menu-de-navigation" target="_blank" rel="noopener">cours Symfony-7.4-LTS de novembre 2026</a>).<br> Le site est un bac à sable : le code vise la qualité production, mais paiement, expédition et emails sont simulés. TFE du 30 novembre 2026 au 14 décembre 2026</p>
             <ul class="liste">
                 <?php foreach ($enLigne as $s): ?>
                     <li>
