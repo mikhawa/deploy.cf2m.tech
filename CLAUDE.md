@@ -13,13 +13,14 @@ Les consignes de l'utilisateur (langue, git, etc.) sont dans `MEMOIRE.md`, à li
 Le dépôt contient les deux Dockerfile (`docker/php/Dockerfile`, `docker/nginx/Dockerfile`), la configuration nginx (`docker/nginx/default.conf`) et une page de test `public/index.php`. Il n'y a ni lint ni tests.
 
 ```bash
-docker compose -f compose.yaml -f compose.dev.yaml up -d --build   # dev : http://localhost:8080
+docker compose up -d --build   # dev (avec le .env local) : http://localhost:8080
 docker compose down
-docker compose up -d --build   # prod (compose.yaml seul) : aucun port publié sur l'hôte
+docker compose -f compose.yaml up -d --build   # prod (compose.yaml seul) : aucun port publié sur l'hôte
 ```
 
 - `compose.yaml` est la configuration de **production** déployée par Dokploy sur http://deploy.cf2m.tech/ : code figé dans les images, aucun volume, nginx en `expose: 80` (pas de `ports:`). Le domaine, les labels Traefik et le réseau `dokploy-network` sont ajoutés par Dokploy (onglet Domains, service `nginx`, port 80) : ne pas les écrire dans le compose.
 - `compose.dev.yaml` ajoute le port 8080, les volumes `./public` et `PHP_OPCACHE_VALIDATE_TIMESTAMPS=1`. Il ne doit pas être renommé `compose.override.yaml`, sinon il risquerait d'être chargé automatiquement en prod. Les réglages propres au dev vont dans ce fichier, jamais dans `compose.yaml`.
+- Le fichier `.env` local, ignoré par git, contient `COMPOSE_FILE=compose.yaml:compose.dev.yaml` : c'est lui qui active le mode dev. Sans lui, `docker compose up` lance la prod, sans port publié. Ne jamais le versionner ni mettre `COMPOSE_FILE` dans Dokploy.
 - Le contexte de build est la racine du dépôt, pour que `public/` et `docker/` soient accessibles aux deux Dockerfile.
 
 Points d'architecture :

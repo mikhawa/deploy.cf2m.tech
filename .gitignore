@@ -1,2 +1,5 @@
 # Jetbrains PHPStorm
 .idea
+
+# Réglages locaux de Docker Compose (active le mode dev)
+.env

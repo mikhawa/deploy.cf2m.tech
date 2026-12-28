@@ -128,6 +128,9 @@ function miniature(string $url): ?string
                         </div>
                     </li>
                 <?php endforeach; ?>
+                <li>
+                    Formateur en développement Web <a href="https://www.michaeljpitz.com/" target="_blank">Michaël J. Pitz</a> pour le <a href="https://www.cf2m.be/" target="_blank" rel="noopener">CF2M</a>,<br> Architecte Full-Stack PHP/Symfony · JS · SQL | Tech Lead & AI Engineering
+                </li>
             </ul>
         </div>
     </main>

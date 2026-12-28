@@ -1,5 +1,6 @@
 # Surcharge pour le dev local, à combiner avec compose.yaml :
 #   docker compose -f compose.yaml -f compose.dev.yaml up -d --build
+# ou simplement « docker compose up -d --build » avec le fichier .env local (voir README.md).
 # Fichier volontairement non nommé « compose.override.yaml », pour qu'il ne soit
 # jamais chargé automatiquement en production.
 services:

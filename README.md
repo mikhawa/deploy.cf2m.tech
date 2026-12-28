@@ -12,11 +12,21 @@ Création de 2 images docker, une pour PHP 8.5 et une autre pour nginx, pour pou
 
 ### Lancer l'environnement
 
-Depuis la racine du dépôt, en combinant `compose.yaml` (base) et `compose.dev.yaml` (réglages du dev) :
+Le mode dev combine `compose.yaml` (base) et `compose.dev.yaml` (réglages du dev, dont le port 8080).
+
+Une seule fois après le clonage, créer à la racine du dépôt un fichier `.env` qui charge les deux automatiquement :
+
+```bash
+echo 'COMPOSE_FILE=compose.yaml:compose.dev.yaml' > .env
+```
+
+Ce fichier est ignoré par git : il ne doit pas exister en production. Sans lui, `docker compose up` lance le mode prod et aucun port n'est publié.
+
+Ensuite, depuis la racine du dépôt :
 
 ```bash
 # Construire les images et démarrer les conteneurs
-docker compose -f compose.yaml -f compose.dev.yaml up -d --build
+docker compose up -d --build
 
 # Vérifier que les conteneurs tournent
 docker compose ps
@@ -61,9 +71,11 @@ Pour passer en HTTPS, activer Let's Encrypt sur le domaine dans Dokploy.
 
 ### Tester en local comme en prod
 
+Indiquer `compose.yaml` explicitement, pour ignorer le fichier `.env` du dev :
+
 ```bash
-docker compose up -d --build
-docker compose down
+docker compose -f compose.yaml up -d --build
+docker compose -f compose.yaml down
 ```
 
 Aucun port n'est publié : le site n'est pas accessible depuis http://localhost dans ce mode. Pour le vérifier, interroger nginx depuis le réseau Docker :
