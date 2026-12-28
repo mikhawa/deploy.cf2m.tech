@@ -33,6 +33,12 @@ a { color: var(--mousse); text-underline-offset: 0.2em; text-decoration-thicknes
     margin-inline: auto;
 }
 
+#tp1 {
+    margin: 0 0 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
 /* En-tête */
 .entete {
     padding-block: clamp(3rem, 9vw, 6rem) clamp(2rem, 5vw, 3rem);
@@ -51,6 +57,7 @@ a { color: var(--mousse); text-underline-offset: 0.2em; text-decoration-thicknes
     line-height: 1.1;
     letter-spacing: -0.015em;
 }
+
 
 .entete__texte {
     max-width: 36rem;
